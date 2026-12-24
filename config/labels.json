@@ -1,0 +1,128 @@
+[
+  {
+    "group": "Loại yêu cầu",
+    "name": "feature",
+    "color": "0E8A16",
+    "description": "FEAT — Tính năng sản phẩm"
+  },
+  {
+    "group": "Loại yêu cầu",
+    "name": "use-case",
+    "color": "1D76DB",
+    "description": "UC — Ca sử dụng"
+  },
+  {
+    "group": "Loại yêu cầu",
+    "name": "non-functional",
+    "color": "F9D0C4",
+    "description": "SUPL — Yêu cầu phi chức năng"
+  },
+  {
+    "group": "Loại yêu cầu",
+    "name": "bug",
+    "color": "D73A4A",
+    "description": "Bug report"
+  },
+  {
+    "group": "Loại yêu cầu",
+    "name": "change-request",
+    "color": "B60205",
+    "description": "CR — Yêu cầu thay đổi"
+  },
+  {
+    "group": "Mức NEED",
+    "name": "NEED-01",
+    "color": "0B2E59",
+    "description": "Tự động hóa đăng ký môn"
+  },
+  {
+    "group": "Mức NEED",
+    "name": "NEED-02",
+    "color": "0B2E59",
+    "description": "Minh bạch thông tin đào tạo"
+  },
+  {
+    "group": "Mức NEED",
+    "name": "NEED-03",
+    "color": "0B2E59",
+    "description": "Cảnh báo học vụ sớm"
+  },
+  {
+    "group": "Ưu tiên",
+    "name": "P0-Critical",
+    "color": "B60205",
+    "description": "Must-have, blocker"
+  },
+  {
+    "group": "Ưu tiên",
+    "name": "P1-High",
+    "color": "D93F0B",
+    "description": "Must-have (nhưng không blocker)"
+  },
+  {
+    "group": "Ưu tiên",
+    "name": "P2-Medium",
+    "color": "FBCA04",
+    "description": "Should-have"
+  },
+  {
+    "group": "Ưu tiên",
+    "name": "P3-Low",
+    "color": "0E8A16",
+    "description": "Could-have / Nice-to-have"
+  },
+  {
+    "group": "Trạng thái",
+    "name": "needs-analysis",
+    "color": "5319E7",
+    "description": "Cần BA phân tích"
+  },
+  {
+    "group": "Trạng thái",
+    "name": "ready-for-dev",
+    "color": "006B75",
+    "description": "Đã sẵn sàng để dev code"
+  },
+  {
+    "group": "Trạng thái",
+    "name": "in-progress",
+    "color": "FBCA04",
+    "description": "Đang được thực hiện"
+  },
+  {
+    "group": "Trạng thái",
+    "name": "blocked",
+    "color": "D73A4A",
+    "description": "Bị chặn bởi dependency"
+  },
+  {
+    "group": "FURPS+",
+    "name": "FURPS-F",
+    "color": "BFDADC",
+    "description": "Functionality"
+  },
+  {
+    "group": "FURPS+",
+    "name": "FURPS-U",
+    "color": "BFDADC",
+    "description": "Usability"
+  },
+  {
+    "group": "FURPS+",
+    "name": "FURPS-R",
+    "color": "BFDADC",
+    "description": "Reliability"
+  },
+  {
+    "group": "FURPS+",
+    "name": "FURPS-P",
+    "color": "BFDADC",
+    "description": "Performance"
+  },
+  {
+    "group": "FURPS+",
+    "name": "FURPS-S",
+    "color": "BFDADC",
+    "description": "Supportability"
+  }
+]

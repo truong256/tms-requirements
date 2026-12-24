@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Phase 1 — MVP",
+    "timeframe": "Tháng 1–4",
+    "description": "NEED-01 + FEAT-01, FEAT-02, FEAT-04. UC cốt lõi: Đăng ký môn, Xếp TKB, Đăng nhập."
+  },
+  {
+    "title": "Phase 2 — Enhanced",
+    "timeframe": "Tháng 5–8",
+    "description": "NEED-02 + FEAT-03. UC mở rộng: Tra cứu CTĐT, Xem lịch sử, Dashboard."
+  },
+  {
+    "title": "Phase 3 — Advanced",
+    "timeframe": "Tháng 9–12",
+    "description": "NEED-03 + FEAT-05. UC nâng cao: Cảnh báo học vụ, Báo cáo phân tích, AI suggestions."
+  }
+]

@@ -1,0 +1,43 @@
+name: Auto-label needs-analysis (exclude bugs)
+
+# Giải bài tập Tự kiểm tra 5.3 - Câu 4:
+# Tự động gán label needs-analysis cho tất cả issue mới tạo,
+# TRỪ các issue có label bug (vì bug cần fix ngay, không cần phân tích).
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  add-needs-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check bug label and apply needs-analysis
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const issue = context.payload.issue;
+            const labelNames = (issue.labels || []).map(l => l.name.toLowerCase());
+            const isBug = labelNames.includes('bug') || /^\[BUG\]/i.test((issue.title || '').trim());
+
+            if (isBug) {
+              console.log(`Issue #${issue.number} là bug — bỏ qua việc gán label needs-analysis.`);
+              return;
+            }
+
+            if (labelNames.includes('needs-analysis')) {
+              console.log(`Issue #${issue.number} đã có sẵn label needs-analysis.`);
+              return;
+            }
+
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              labels: ['needs-analysis']
+            });
+            console.log(`Đã gán label needs-analysis cho issue #${issue.number}.`);

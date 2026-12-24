@@ -1,0 +1,63 @@
+name: Auto-label new issues
+
+# Ghi chú kỹ thuật:
+# Giáo trình gợi ý actions/labeler@v4, nhưng action đó chỉ hỗ trợ sự kiện pull_request
+# (dựa trên đường dẫn file thay đổi). Để tự động gán label cho sự kiện issues: [opened],
+# workflow này dùng actions/github-script@v7 để kiểm tra tiền tố tiêu đề và nội dung issue.
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Auto-assign type and NEED labels
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const issue = context.payload.issue;
+            const title = (issue.title || '').trim();
+            const body = issue.body || '';
+            const content = `${title}\n${body}`;
+            const labelsToAdd = new Set();
+
+            // Gán label loại yêu cầu theo tiền tố tiêu đề
+            if (/^\[FEAT\]/i.test(title) || /^\[NEED\]/i.test(title)) {
+              labelsToAdd.add('feature');
+            } else if (/^\[UC\]/i.test(title)) {
+              labelsToAdd.add('use-case');
+            } else if (/^\[BUG\]/i.test(title)) {
+              labelsToAdd.add('bug');
+            } else if (/^\[CR\]/i.test(title)) {
+              labelsToAdd.add('change-request');
+            } else if (/^\[SUPL\]/i.test(title)) {
+              labelsToAdd.add('non-functional');
+            }
+
+            // Gán label mức NEED nếu có đề cập trong tiêu đề hoặc nội dung
+            const needMatches = content.match(/\bNEED-0[1-3]\b/gi) || [];
+            for (const match of needMatches) {
+              labelsToAdd.add(match.toUpperCase());
+            }
+
+            // Tránh gán trùng label đã có sẵn trên issue
+            const existing = new Set((issue.labels || []).map(l => l.name));
+            const filtered = [...labelsToAdd].filter(l => !existing.has(l));
+
+            if (filtered.length > 0) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                labels: filtered
+              });
+              console.log(`Added labels to #${issue.number}: ${filtered.join(', ')}`);
+            } else {
+              console.log(`No new labels to add for #${issue.number}.`);
+            }

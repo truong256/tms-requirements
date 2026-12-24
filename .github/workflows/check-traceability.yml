@@ -1,0 +1,32 @@
+name: Check Traceability
+
+on:
+  schedule:
+    - cron: '0 9 * * 1' # 9h sáng thứ Hai hàng tuần (UTC; tương đương 16h UTC+7)
+  workflow_dispatch:    # Cho phép chạy thủ công từ tab Actions
+
+permissions:
+  issues: read
+
+jobs:
+  check-gaps:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Find orphan UC issues without FEAT link
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "=== UC không liên kết FEAT ==="
+          ORPHANS=$(gh issue list --label "use-case" --state all --limit 200 \
+            --json number,title,body \
+            --jq '.[] | select(((.body // "") | test("FEAT ID:\\s*.*FEAT-[0-9]+"; "i")) | not) | "UC #\(.number): \(.title)"')
+
+          if [ -n "$ORPHANS" ]; then
+            echo "$ORPHANS"
+            echo "::warning::Phát hiện UC chưa liên kết với FEAT cha!"
+          else
+            echo "Tất cả UC đều đã liên kết với FEAT cha."
+          fi
